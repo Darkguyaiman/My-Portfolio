@@ -311,13 +311,48 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.prepend(track);
 
     let ticking = false;
+    let layoutDirty = true;
+    let sectionBounds = [];
+    let pageHeight = 0;
+    let viewportHeight = 0;
+    let activeSection = null;
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
 
     function updateScrollProgress() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        // Read geometry only when layout changes, before any style writes.
+        if (layoutDirty) {
+            viewportHeight = window.innerHeight;
+            pageHeight = document.documentElement.scrollHeight;
+            const scrollY = window.scrollY;
+            sectionBounds = Array.from(sections, section => {
+                const rect = section.getBoundingClientRect();
+                return { id: section.id, top: rect.top + scrollY, bottom: rect.bottom + scrollY };
+            });
+            layoutDirty = false;
+        }
+        const scrollY = window.scrollY;
+        const scrollable = pageHeight - viewportHeight;
         const progress = scrollable > 0
-            ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+            ? Math.min(1, Math.max(0, scrollY / scrollable))
             : 0;
+        let current = '';
+        let maxVisible = 0;
+        sectionBounds.forEach(section => {
+            const visible = Math.max(0, Math.min(scrollY + viewportHeight, section.bottom) - Math.max(scrollY, section.top));
+            if (visible > maxVisible && scrollY + 200 >= section.top - 100) {
+                maxVisible = visible;
+                current = section.id;
+            }
+        });
+        if (scrollY + viewportHeight >= pageHeight - 100 && sectionBounds.some(section => section.id === 'contact')) {
+            current = 'contact';
+        }
         bar.style.transform = `scaleX(${progress})`;
+        if (current !== activeSection) {
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+            activeSection = current;
+        }
         ticking = false;
     }
 
@@ -328,53 +363,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.addEventListener('scroll', requestScrollProgressUpdate, { passive: true });
-    window.addEventListener('resize', requestScrollProgressUpdate, { passive: true });
+    function invalidateLayout() {
+        layoutDirty = true;
+        requestScrollProgressUpdate();
+    }
+    window.addEventListener('resize', invalidateLayout, { passive: true });
+    window.addEventListener('load', invalidateLayout, { once: true });
+    const layoutObserver = new ResizeObserver(invalidateLayout);
+    layoutObserver.observe(document.body);
+    sections.forEach(section => layoutObserver.observe(section));
+    document.fonts?.ready.then(invalidateLayout);
     updateScrollProgress();
 })();
-
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollPosition = window.scrollY + 200;
-    const viewportHeight = window.innerHeight;
-
-
-    let maxVisible = 0;
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        const sectionBottom = sectionTop + sectionHeight;
-
-
-        const visibleTop = Math.max(scrollPosition - 200, sectionTop);
-        const visibleBottom = Math.min(scrollPosition + viewportHeight - 200, sectionBottom);
-        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-
-
-        if (visibleHeight > maxVisible && scrollPosition >= sectionTop - 100) {
-            maxVisible = visibleHeight;
-            current = section.getAttribute('id');
-        }
-    });
-
-
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-            current = 'contact';
-        }
-    }
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
 
 
 const themeToggle = document.getElementById('themeToggle');
@@ -920,7 +920,8 @@ function calculateWorkDurations() {
 
 function initCursorTrail() {
     const skillsGrid = document.querySelector('.skills-grid');
-    if (!skillsGrid) return;
+    const pointerEffects = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (!skillsGrid || !pointerEffects.matches) return;
 
     const trail = [];
     const trailLength = 8;
@@ -933,6 +934,8 @@ function initCursorTrail() {
         dot.className = 'cursor-trail-dot';
         dot.style.cssText = `
             position: fixed;
+            left: 0;
+            top: 0;
             width: 8px;
             height: 8px;
             border-radius: 50%;
@@ -940,70 +943,96 @@ function initCursorTrail() {
             pointer-events: none;
             z-index: 9999;
             opacity: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            transition: opacity 120ms ease;
+            will-change: transform;
             transform: translate(-50%, -50%) scale(0);
         `;
         document.body.appendChild(dot);
         trail.push({
             element: dot,
             x: 0,
-            y: 0,
-            opacity: 0
+            y: 0
         });
     }
 
     let mouseX = 0;
     let mouseY = 0;
     let isInside = false;
+    let frameId = 0;
+    let lastFrameTime = 0;
 
 
-    function updateTrail() {
+    function updateTrail(time) {
+        frameId = 0;
         if (!isInside) return;
 
+        // Use elapsed time so the tail feels consistent on high-refresh displays.
+        const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 32) : 1000 / 60;
+        const follow = 1 - Math.exp(-elapsed / 22);
+        lastFrameTime = time;
+        let moving = false;
         trail.forEach((dot, index) => {
-            const delay = index * 0.05;
-            const targetX = mouseX;
-            const targetY = mouseY;
-
-
-            dot.x += (targetX - dot.x) * (0.15 + index * 0.05);
-            dot.y += (targetY - dot.y) * (0.15 + index * 0.05);
-
-            const opacity = Math.max(0, 0.6 - (index / trailLength) * 0.6);
+            const targetX = index === 0 ? mouseX : trail[index - 1].x;
+            const targetY = index === 0 ? mouseY : trail[index - 1].y;
+            // Keep the actual cursor precise; only the smaller trailing dots ease.
+            dot.x = index === 0 ? targetX : dot.x + (targetX - dot.x) * follow;
+            dot.y = index === 0 ? targetY : dot.y + (targetY - dot.y) * follow;
+            if (Math.abs(targetX - dot.x) > 0.05 || Math.abs(targetY - dot.y) > 0.05) {
+                moving = true;
+            } else {
+                dot.x = targetX;
+                dot.y = targetY;
+            }
             const scale = Math.max(0.3, 1 - (index / trailLength) * 0.7);
 
-            dot.element.style.left = dot.x + 'px';
-            dot.element.style.top = dot.y + 'px';
-            dot.element.style.opacity = opacity;
-            dot.element.style.transform = `translate(-50%, -50%) scale(${scale})`;
+            dot.element.style.transform = `translate3d(${dot.x}px, ${dot.y}px, 0) translate(-50%, -50%) scale(${scale})`;
         });
 
-        requestAnimationFrame(updateTrail);
+        if (moving) frameId = requestAnimationFrame(updateTrail);
+        else lastFrameTime = 0;
     }
 
-
-    skillsGrid.addEventListener('mouseenter', (e) => {
+    function showTrail(event) {
+        if (!pointerEffects.matches || event.pointerType === 'touch') return;
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        if (!isInside) {
+            // Start under the pointer, never animate in from the previous position.
+            trail.forEach((dot, index) => {
+                dot.x = mouseX;
+                dot.y = mouseY;
+                dot.element.style.opacity = index === 0 ? '1' : String(0.5 * (1 - index / trailLength));
+            });
+            lastFrameTime = 0;
+            skillsGrid.classList.add('has-cursor-trail');
+        }
         isInside = true;
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        updateTrail();
-    });
+        if (!frameId) frameId = requestAnimationFrame(updateTrail);
+    }
 
-
-    skillsGrid.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
-
-
-    skillsGrid.addEventListener('mouseleave', () => {
+    function hideTrail() {
+        if (!isInside && !frameId) return;
         isInside = false;
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+        lastFrameTime = 0;
+        skillsGrid.classList.remove('has-cursor-trail');
         trail.forEach(dot => {
             dot.element.style.opacity = '0';
-            dot.element.style.transform = 'translate(-50%, -50%) scale(0)';
         });
-    });
+    }
 
+    skillsGrid.addEventListener('pointerenter', showTrail, { passive: true });
+    skillsGrid.addEventListener('pointermove', showTrail, { passive: true });
+    skillsGrid.addEventListener('pointerleave', hideTrail, { passive: true });
+    window.addEventListener('scroll', hideTrail, { passive: true });
+    window.addEventListener('blur', hideTrail);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) hideTrail();
+    });
+    pointerEffects.addEventListener('change', () => {
+        if (!pointerEffects.matches) hideTrail();
+    });
 
     const observer = new MutationObserver(() => {
         const newIsDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1063,5 +1092,61 @@ function registerPortfolioCache() {
         window.addEventListener('load', register, { once: true });
     }
 }
+
+function initHostingPromo() {
+    const button = document.querySelector('.hosting-promo-copy');
+    const status = document.querySelector('.hosting-promo-status');
+    if (!button || !status) return;
+    const label = button.querySelector('[data-copy-label]');
+    const manualCopy = document.querySelector('.hosting-promo-manual');
+    const referralInput = document.getElementById('hostinger-referral-url');
+    let resetTimer;
+
+    button.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        button.disabled = true;
+        try {
+            await navigator.clipboard.writeText(button.dataset.copyLink);
+            label.textContent = 'Copied!';
+            status.textContent = 'Full referral link copied. Open it to get the offer.';
+            if (manualCopy) manualCopy.hidden = true;
+            resetTimer = setTimeout(() => { label.textContent = 'Copy link'; }, 2500);
+        } catch (_) {
+            label.textContent = 'Try again';
+            status.textContent = 'Copy the selected referral link below, then open it in your browser.';
+            if (manualCopy && referralInput) {
+                manualCopy.hidden = false;
+                referralInput.focus();
+                referralInput.select();
+            }
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
+
+function initHostingPromoReveal() {
+    const promo = document.querySelector('.hosting-promo');
+    if (!promo || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rect = promo.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return; // already on screen: don't hide it
+
+    promo.classList.add('promo-armed');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            promo.classList.add('promo-revealed');
+            revealObserver.disconnect();
+        });
+    }, { threshold: 0.3 });
+    revealObserver.observe(promo);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initHostingPromo();
+    initHostingPromoReveal();
+}, { once: true });
 
 registerPortfolioCache();

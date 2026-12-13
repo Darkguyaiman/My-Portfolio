@@ -57,6 +57,21 @@ try {
   assert.match(home.body, /<script type="application\/ld\+json">/);
   assert.match(home.body, /<meta name="apple-mobile-web-app-title" content="Darkguyaiman">/);
   assert.match(home.body, /<meta name="application-name" content="Darkguyaiman">/);
+  assert.match(home.body, /<meta property="og:title" content="Better Call Aiman">/);
+  assert.match(home.body, /<meta name="twitter:title" content="Better Call Aiman">/);
+  assert.match(home.body, /<meta property="og:image" content="https:\/\/darkguyaiman\.com\/assets\/portfolio-link-preview\.jpg">/);
+  assert.match(home.body, /<meta property="og:image:type" content="image\/jpeg">/);
+  assert.match(home.body, /<meta property="og:image:width" content="1200">/);
+  assert.match(home.body, /<meta property="og:image:height" content="630">/);
+  assert.match(home.body, /<meta name="twitter:image" content="https:\/\/darkguyaiman\.com\/assets\/portfolio-link-preview\.jpg">/);
+  const previewResponse = await fetch(`${localOrigin}/assets/portfolio-link-preview.jpg`, {
+    headers: { 'User-Agent': 'WhatsApp/2.0' },
+  });
+  assert.equal(previewResponse.status, 200, 'Link preview image should be publicly accessible.');
+  assert.match(previewResponse.headers.get('content-type') || '', /^image\/jpeg/);
+  const previewBytes = new Uint8Array(await previewResponse.arrayBuffer());
+  assert.ok(previewBytes.length > 0 && previewBytes.length < 300_000, 'Preview should be a lightweight JPEG.');
+  assert.deepEqual([...previewBytes.slice(0, 3)], [0xff, 0xd8, 0xff], 'Preview must contain JPEG data.');
   assertStructuredData(home.body);
   const homeGraph = structuredData(home.body)[0]['@graph'];
   const person = homeGraph.find((entity) => entity['@type'] === 'Person');

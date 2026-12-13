@@ -14,6 +14,10 @@ await Promise.all([
   createResponsiveSet('assets/Mohamed Aiman Alter Ego.webp', 'assets/optimized/Mohamed Aiman Alter Ego', [220, 440, 680], 78),
   createResponsiveSet('assets/2D Mohamed.webp', 'assets/optimized/2D Mohamed', [240, 480], 76),
   createResponsiveSet('assets/2D Mohamed Leaning.webp', 'assets/optimized/2D Mohamed Leaning', [240, 480], 76),
+  createResponsiveSet('assets/contact-portrait.png', 'assets/contact-portrait', [480, 960], 85),
+  createResponsiveSet('assets/contact-tv.png', 'assets/contact-tv', [480, 960], 85),
+  createResponsiveSet('assets/hostinger-logo-drawn.png', 'assets/hostinger-logo-drawn', [400, 800], 82),
+  createSocialPreview(),
   createDirectoryVariants('companies', 256, 76),
   createDirectoryVariants('education-institutions', 192, 76),
   createFavicon(),
@@ -22,6 +26,22 @@ await createProjectThumbnails();
 await createProjectDetailVariants();
 
 console.log(`Responsive images ready: ${generatedSets} generated, ${cachedSets} reused.`);
+
+async function createSocialPreview() {
+  const inputPath = path.join(publicRoot, 'assets/contact-tv.png');
+  const outputPath = path.join(publicRoot, 'assets/portfolio-link-preview.jpg');
+  if (await outputsAreCurrent(inputPath, [outputPath])) {
+    cachedSets += 1;
+    return;
+  }
+  // Keep the whole TV visible and supply a solid background for link crawlers.
+  await sharp(inputPath)
+    .resize(1200, 630, { fit: 'contain', background: '#1a1a1c' })
+    .flatten({ background: '#1a1a1c' })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(outputPath);
+  generatedSets += 1;
+}
 
 async function createResponsiveSet(inputRelativePath, outputStem, widths, quality) {
   const inputPath = path.join(publicRoot, inputRelativePath);

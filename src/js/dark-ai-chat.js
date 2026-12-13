@@ -813,18 +813,22 @@
     if (next === open) return;
 
     if (!next) {
+      const focusWasInside = panel.contains(document.activeElement);
       panel.classList.add('is-closing');
       window.setTimeout(() => {
         panel.hidden = true;
         panel.classList.remove('is-closing');
+        // Bring the launcher back only once the panel has gone, so nothing jumps.
+        if (!open) launcher.classList.remove('is-open');
+        if (focusWasInside && !open) launcher.focus();
       }, prefersReducedMotion() ? 0 : 200);
     } else {
       panel.hidden = false;
       panel.classList.remove('is-closing');
+      launcher.classList.add('is-open');
     }
 
     open = next;
-    launcher.classList.toggle('is-open', open);
     launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
     launcher.setAttribute('aria-label', open ? 'Ai-man chat open' : 'Open Ai-man chat');
 

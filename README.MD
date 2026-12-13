@@ -15,6 +15,12 @@ The site brings together my web development projects, experience, skills, and co
 
 ## Explore the project
 
+### December 2026 wedding invitation addition
+
+Wedding Invitations showcases the [Backpack wedding invitation concept](https://wedding-invitations.backpack2u.com/) for Sabrina & Nigel. The project gallery contains genuine desktop captures of the sealed envelope, invitation cover, and programme, plus a mobile cover capture. It leads the homepage showcase and projects listing. The description identifies it as a demonstration concept.
+
+For an existing database, `npm run db:update-portfolio` also applies the repeatable `0005_add_wedding_invitations.sql` migration. Build the responsive image variants with `npm run build` before restarting the application. The fresh-install schema includes the same project.
+
 ### November 2026 portfolio additions
 
 The portfolio includes NEEM Stack Setup, WhatsAppSharp, the MUST T-Shirt Design Viewer, and the Tuition Management System demo, plus all 10 certificates listed on [LinkedIn](https://www.linkedin.com/in/darkguyaiman/details/certifications/) as of 14 November 2026.

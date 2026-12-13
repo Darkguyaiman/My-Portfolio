@@ -110,7 +110,6 @@ section,
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
 }
 
@@ -120,18 +119,14 @@ body {
     color: var(--dark-gray);
     line-height: 1.6;
     font-size: 16px;
-    scroll-behavior: smooth;
 }
 
-/* Enhanced smooth scrolling */
+/* Animate anchor navigation without adding inertia to nested scrollers. */
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
     }
 
-    * {
-        scroll-behavior: smooth;
-    }
 }
 
 /* Custom Scrollbar */
@@ -228,7 +223,6 @@ html {
     z-index: 1000;
     padding: 1.25rem 0;
     border-bottom: 2px solid transparent;
-    backdrop-filter: blur(10px);
     transition: all 0.3s ease;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }

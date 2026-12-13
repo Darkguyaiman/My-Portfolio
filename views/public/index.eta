@@ -13,10 +13,10 @@
 
     <!-- Open Graph powers previews on Reddit, LinkedIn, Facebook, and other social platforms. -->
     <meta property="og:type" content="<%= seo.type %>">
-    <meta property="og:site_name" content="Mohamed Aiman Portfolio">
+    <meta property="og:site_name" content="Better Call Aiman">
     <meta property="og:locale" content="en_MY">
     <meta property="og:url" content="<%= seo.canonical %>">
-    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:title" content="Better Call Aiman">
     <meta property="og:description" content="<%= seo.description %>">
     <meta property="og:image" content="<%= seo.image %>">
     <% if (seo.imageType) { %><meta property="og:image:type" content="<%= seo.imageType %>"><% } %>
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@thedarkguyaiman">
     <meta name="twitter:creator" content="@thedarkguyaiman">
-    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:title" content="Better Call Aiman">
     <meta name="twitter:description" content="<%= seo.description %>">
     <meta name="twitter:image" content="<%= seo.image %>">
     <meta name="twitter:image:alt" content="<%= seo.imageAlt %>">
@@ -77,11 +77,11 @@
                     </button>
                 </li>
                 <li><a href="#home" class="nav-link">home</a></li>
+                <li><a href="#services" class="nav-link">services</a></li>
                 <li><a href="#projects" class="nav-link">projects</a></li>
                 <li><a href="#work" class="nav-link">work</a></li>
                 <li><a href="#education" class="nav-link">education</a></li>
                 <li><a href="#certifications" class="nav-link">certificates</a></li>
-                <li><a href="#languages" class="nav-link">languages</a></li>
                 <li><a href="#contact" class="nav-link">contact</a></li>
                 <li class="nav-image-container">
                     <div class="nav-image-wrapper">
@@ -121,9 +121,9 @@
                         <%= content.heroDescription %>
                     </p>
                     <div class="hero-links">
-                        <a href="<%= versionedAsset(content.resumePath) %>" target="_blank" class="resume-link" id="resumeLink">
-                            <i class="fas fa-file-pdf"></i>
-                            Resume
+                        <a href="#contact" class="resume-link">
+                            <span>Start a project</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <div class="icon-dock social-links" role="navigation" aria-label="Social links">
                             <a href="<%= content.linkedinUrl %>" target="_blank" class="dock-icon" data-label="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -132,6 +132,7 @@
                             <a href="<%= content.instagramUrl %>" target="_blank" class="dock-icon" data-label="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                             <a href="<%= content.facebookUrl %>" target="_blank" class="dock-icon" data-label="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
                             <a href="mailto:<%= content.email %>" class="dock-icon" data-label="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="<%= versionedAsset(content.resumePath) %>" target="_blank" class="dock-icon" id="resumeLink" data-label="Resume" aria-label="Resume (PDF)"><i class="fas fa-file-pdf"></i></a>
                         </div>
                     </div>
                 </div>
@@ -146,10 +147,155 @@
         </div>
     </section>
 
+    <!-- Services Section -->
+    <section id="services" class="services" aria-labelledby="services-title">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="services-title">services</h2>
+                <a href="#contact" class="view-more">get a quote <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+            </div>
+            <%
+            const findProject = function (name) { return (allProjects || []).find(function (p) { return p.projectName === name; }); };
+            const services = [
+                { title: 'Business websites', text: 'Fast, mobile-friendly websites that show customers what you do and make it easy for them to contact you.', work: [['Resonance Website', 'Resonance'], ['Pain.com.my', 'Pain.com.my'], ['Backpack-Website', 'Backpack']] },
+                { title: 'Custom business systems', text: 'Replace spreadsheets and paperwork with a system built around how your team works: inventory, POS, rosters, claims or student records.', work: [['Al-Osmani-Pharmacy-ERP-system', 'Pharmacy ERP'], ['Tuitix Tuition Management System', 'Tuitix'], ['Rosterly Time Management System', 'Rosterly']] },
+                { title: 'Dashboards & automation', text: 'Reports, dashboards and Google Sheets automations that turn hours of manual work into a few clicks.', work: [['Logistics and Fulfilment Client Analytics Dashboard', 'Logistics dashboard'], ['Credit-System', 'Credit system'], ['Multimedia-Management-System', 'Media manager']] },
+                { title: 'Hosting & maintenance', text: 'I put your site live on your own domain with HTTPS and backups, then keep it updated and running.', work: [], stack: ['Nginx', 'Ubuntu', 'Google Cloud', 'Cloudflare'] }
+            ];
+            %>
+            <ul class="service-list">
+                <% services.forEach(function (service) { %>
+                <% const work = service.work.map(function (w) { const p = findProject(w[0]); return p && p.images && p.images.length ? { project: p, label: w[1] } : null; }).filter(Boolean); %>
+                <li class="service-item">
+                    <h3 class="service-title"><%= service.title %></h3>
+                    <p class="service-text"><%= service.text %></p>
+                    <% if (work.length) { %>
+                    <div class="service-work">
+                        <% work.forEach(function (w) { %>
+                        <a href="/projects/<%= w.project.slug %>" class="service-work-item">
+                            <img src="/<%= projectThumbnail(w.project.images[0]) %>" alt="" loading="lazy" decoding="async">
+                            <span class="service-work-name"><%= w.label %></span>
+                        </a>
+                        <% }) %>
+                    </div>
+                    <% } %>
+                    <% if (service.stack) { %>
+                    <ul class="service-work service-stack" aria-label="Hosting tools">
+                        <% service.stack.forEach(function (tool) { %>
+                        <li class="service-stack-item">
+                            <i class="<%= techIcon(tool) %>" aria-hidden="true"></i>
+                            <span><%= tool %></span>
+                        </li>
+                        <% }) %>
+                    </ul>
+                    <% } %>
+                </li>
+                <% }) %>
+            </ul>
+            <aside class="hosting-promo" aria-labelledby="hosting-promo-title">
+                <div class="hosting-promo-stub">
+                <a class="hosting-promo-art" href="https://www.hostinger.com/my?REFERRALCODE=DARKGUYAIMAN" target="_blank" rel="sponsored noopener noreferrer" aria-label="Get 20% off eligible Hostinger purchases with Aiman’s referral link">
+                    <img class="hosting-promo-logo" src="/assets/hostinger-logo-drawn-800.webp" srcset="/assets/hostinger-logo-drawn-400.webp 400w, /assets/hostinger-logo-drawn-800.webp 800w" sizes="160px" alt="Hand-drawn purple Hostinger H" width="800" height="800" loading="lazy" decoding="async">
+                    <span class="hosting-promo-times" aria-hidden="true">×</span>
+                    <img class="hosting-promo-avatar" src="/assets/optimized/Mohamed%20Aiman%20Alter%20Ego-440.webp" srcset="/assets/optimized/Mohamed%20Aiman%20Alter%20Ego-220.webp 220w, /assets/optimized/Mohamed%20Aiman%20Alter%20Ego-440.webp 440w, /assets/optimized/Mohamed%20Aiman%20Alter%20Ego-680.webp 680w" sizes="86px" alt="Portrait of Aiman" width="440" height="402" loading="lazy" decoding="async">
+                </a>
+                    <p class="hosting-promo-referrer">Aiman’s referral</p>
+                </div>
+                <div class="hosting-promo-content">
+                    <div class="hosting-promo-ornament" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <h3 id="hosting-promo-title"><span>20% off</span><span class="hosting-promo-provider">Hostinger</span></h3>
+                    <p class="hosting-promo-description">Launching your own site? Open my referral link to get the offer, or copy it for later.</p>
+                    <div class="hosting-promo-actions">
+                        <a class="hosting-promo-cta" href="https://www.hostinger.com/my?REFERRALCODE=DARKGUYAIMAN" target="_blank" rel="sponsored noopener noreferrer">Get 20% off <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <button class="hosting-promo-copy" type="button" data-copy-link="https://www.hostinger.com/my?REFERRALCODE=DARKGUYAIMAN" aria-label="Copy full Hostinger referral link">
+                            <span data-copy-label>Copy link</span>
+                            <i class="far fa-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p class="hosting-promo-status" role="status" aria-live="polite"></p>
+                    <div class="hosting-promo-manual" hidden>
+                        <label for="hostinger-referral-url">Your full referral link</label>
+                        <input id="hostinger-referral-url" type="text" readonly value="https://www.hostinger.com/my?REFERRALCODE=DARKGUYAIMAN">
+                    </div>
+                    <p class="hosting-promo-terms">For eligible first purchases. <a href="https://www.hostinger.com/support/6080777-how-to-use-the-referral-program-at-hostinger/" target="_blank" rel="noopener noreferrer">Offer details</a>.<br>Referral link · I may earn a commission.</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">featured projects</h2>
+                <a href="/projects" class="view-more">view more <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="projects-grid" id="projectsGrid" data-server-rendered="true">
+                <% projects.forEach(function(project) { %>
+                <% const displayImages = (project.images || []).slice(0, 3); %>
+                <article class="project-card">
+                    <a href="/projects/<%= project.slug %>" class="project-card-main-link">View <%= project.projectName %> details</a>
+                    <% if (displayImages.length) { %>
+                    <div class="project-card-images">
+                        <% displayImages.forEach(function(image) { %>
+                        <% const cardImage = projectImageSources(image); %><img src="/<%= projectThumbnail(image) %>"<% if (cardImage.srcset) { %> srcset="<%= cardImage.srcset %>" sizes="(max-width: 600px) calc(100vw - 64px), 820px"<% } %> alt="Screenshot of <%= project.projectName %>" class="project-card-image" loading="lazy" decoding="async">
+                        <% }) %>
+                        <% if ((project.images || []).length > displayImages.length) { %>
+                        <div class="project-card-image-more" role="img" aria-label="<%= project.images.length - displayImages.length %> more screenshots">+<%= project.images.length - displayImages.length %></div>
+                        <% } %>
+                    </div>
+                    <% } %>
+                    <h3 class="project-title"><%= project.projectName %></h3>
+                    <div class="project-links">
+                        <% if (project.deployedLink) { %><a href="<%= project.deployedLink %>" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View <%= project.projectName %> website"><%= projectLinkLabel(project) %></a><% } %>
+                        <% if (project.githubLink) { %><a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View <%= project.projectName %> on GitHub">Github</a><% } %>
+                        <a href="/projects/<%= project.slug %>" class="project-link" aria-label="View <%= project.projectName %> details">Details</a>
+                    </div>
+                    <p class="project-description"><%= cleanDescription(project.description) %></p>
+                    <div class="project-tags" role="group" aria-label="Technologies used">
+                        <% project.techUsed.forEach(function(technology) { %>
+                        <% const iconClass = techIcon(technology); %>
+                        <% if (technology === 'EJS') { %><span class="project-tech-icon ejs-icon-small" data-tooltip="EJS">EJS</span><% } else if (iconClass) { %><span class="project-tech-icon <%= iconClass %>" data-tooltip="<%= technology %>"><span class="visually-hidden"><%= technology %></span></span><% } else { %><span class="project-tech-icon-fallback" data-tooltip="<%= technology %>"><%= technology %></span><% } %>
+                        <% }) %>
+                    </div>
+                </article>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="work">
+        <div class="container">
+            <h2 class="section-title">Work</h2>
+            <div class="timeline" id="workTimeline" data-server-rendered="true">
+                <% workExperiences.forEach(function(job) { %>
+                <article class="timeline-item" data-start="<%= job.startDate %>" data-end="<%= job.endDate %>">
+                    <div class="timeline-marker">
+                        <% if (job.logo) { %><img src="/<%= optimizedAsset(job.logo, 256) %>" alt="<%= job.company %> logo" class="timeline-logo" loading="lazy" decoding="async"><% } %>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">
+                            <span class="timeline-date-text"><%= formatMonthYear(job.startDate) %> - <%= formatMonthYear(job.endDate) %></span>
+                            <span class="timeline-duration" data-duration="<%= job.startDate %>-<%= job.endDate %>"></span>
+                            <% if (job.endDate === 'present') { %><span class="timeline-current-badge">Current</span><% } %>
+                        </div>
+                        <h3 class="timeline-company"><%= job.company %></h3>
+                        <div class="timeline-role"><%= job.role %></div>
+                        <ul class="timeline-description">
+                            <% job.description.forEach(function(description) { %><li><%= description %></li><% }) %>
+                        </ul>
+                    </div>
+                </article>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
     <!-- Skills Section -->
     <section class="skills">
         <div class="container">
-            <h2 class="section-title">My Specialities</h2>
+            <h2 class="section-title">Tools I build with</h2>
             <div class="skills-grid">
                 <div class="skill-item" data-skill="nextjs">
                     <i class="devicon-nextjs-plain colored"></i>
@@ -230,75 +376,6 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">featured projects</h2>
-                <a href="/projects" class="view-more">view more <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="projects-grid" id="projectsGrid" data-server-rendered="true">
-                <% projects.forEach(function(project) { %>
-                <% const displayImages = (project.images || []).slice(0, 3); %>
-                <article class="project-card">
-                    <a href="/projects/<%= project.slug %>" class="project-card-main-link">View <%= project.projectName %> details</a>
-                    <% if (displayImages.length) { %>
-                    <div class="project-card-images">
-                        <% displayImages.forEach(function(image) { %>
-                        <% const cardImage = projectImageSources(image); %><img src="/<%= projectThumbnail(image) %>"<% if (cardImage.srcset) { %> srcset="<%= cardImage.srcset %>" sizes="(max-width: 600px) calc(100vw - 64px), 820px"<% } %> alt="Screenshot of <%= project.projectName %>" class="project-card-image" loading="lazy" decoding="async">
-                        <% }) %>
-                        <% if ((project.images || []).length > displayImages.length) { %>
-                        <div class="project-card-image-more" role="img" aria-label="<%= project.images.length - displayImages.length %> more screenshots">+<%= project.images.length - displayImages.length %></div>
-                        <% } %>
-                    </div>
-                    <% } %>
-                    <h3 class="project-title"><%= project.projectName %></h3>
-                    <div class="project-links">
-                        <% if (project.deployedLink) { %><a href="<%= project.deployedLink %>" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View <%= project.projectName %> website"><%= projectLinkLabel(project) %></a><% } %>
-                        <% if (project.githubLink) { %><a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View <%= project.projectName %> on GitHub">Github</a><% } %>
-                        <a href="/projects/<%= project.slug %>" class="project-link" aria-label="View <%= project.projectName %> details">Details</a>
-                    </div>
-                    <p class="project-description"><%= cleanDescription(project.description) %></p>
-                    <div class="project-tags" role="group" aria-label="Technologies used">
-                        <% project.techUsed.forEach(function(technology) { %>
-                        <% const iconClass = techIcon(technology); %>
-                        <% if (technology === 'EJS') { %><span class="project-tech-icon ejs-icon-small" data-tooltip="EJS">EJS</span><% } else if (iconClass) { %><span class="project-tech-icon <%= iconClass %>" data-tooltip="<%= technology %>"><span class="visually-hidden"><%= technology %></span></span><% } else { %><span class="project-tech-icon-fallback" data-tooltip="<%= technology %>"><%= technology %></span><% } %>
-                        <% }) %>
-                    </div>
-                </article>
-                <% }) %>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work Section -->
-    <section id="work" class="work">
-        <div class="container">
-            <h2 class="section-title">Work</h2>
-            <div class="timeline" id="workTimeline" data-server-rendered="true">
-                <% workExperiences.forEach(function(job) { %>
-                <article class="timeline-item" data-start="<%= job.startDate %>" data-end="<%= job.endDate %>">
-                    <div class="timeline-marker">
-                        <% if (job.logo) { %><img src="/<%= optimizedAsset(job.logo, 256) %>" alt="<%= job.company %> logo" class="timeline-logo" loading="lazy" decoding="async"><% } %>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">
-                            <span class="timeline-date-text"><%= formatMonthYear(job.startDate) %> - <%= formatMonthYear(job.endDate) %></span>
-                            <span class="timeline-duration" data-duration="<%= job.startDate %>-<%= job.endDate %>"></span>
-                            <% if (job.endDate === 'present') { %><span class="timeline-current-badge">Current</span><% } %>
-                        </div>
-                        <h3 class="timeline-company"><%= job.company %></h3>
-                        <div class="timeline-role"><%= job.role %></div>
-                        <ul class="timeline-description">
-                            <% job.description.forEach(function(description) { %><li><%= description %></li><% }) %>
-                        </ul>
-                    </div>
-                </article>
-                <% }) %>
-            </div>
-        </div>
-    </section>
-
     <!-- Education Section -->
     <section id="education" class="education">
         <div class="container">
@@ -372,14 +449,34 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact" class="contact" aria-labelledby="contact-title">
         <div class="container">
             <div class="contact-content">
-                <h2 class="section-title contact-title">contact</h2>
+                <div class="contact-intro">
+                    <div class="contact-heading">
+                        <h2 class="contact-title" id="contact-title">Let’s work<br>together.</h2>
+                        <p class="contact-location">Malaysia based.<br>Websites, systems &amp; automation.</p>
+                    </div>
+                    <figure class="contact-portrait">
+                        <img src="/assets/contact-tv-960.webp" srcset="/assets/contact-tv-480.webp 480w, /assets/contact-tv-960.webp 960w" sizes="(max-width: 768px) 300px, (max-width: 1200px) 40vw, 560px" alt="Vintage television showing an AI-styled portrait of Mohamed Aiman pointing toward the camera, with soft analog blur and scanlines" width="960" height="720" loading="lazy" decoding="async">
+                    </figure>
+                </div>
                 <div class="contact-wrapper">
-                    <p class="contact-text">
-                        <%= content.contactText %>
-                    </p>
+                    <a href="https://wa.me/601121194948?text=Hi%20Mohamed%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="contact-main-link">
+                        <span>Chat on WhatsApp</span>
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <p class="contact-text"><%= content.contactText %></p>
+                    <ol class="contact-steps" aria-label="How a project works">
+                        <li>Message me</li>
+                        <li>Get a quote</li>
+                        <li>Try it as I build</li>
+                        <li>Launch &amp; support</li>
+                    </ol>
+                    <a href="mailto:<%= content.email %>?subject=Project%20enquiry&amp;body=Hi%20Mohamed%2C%0A%0AWhat%20I%20need%3A%20%0ABudget%3A%20%0AIdeal%20deadline%3A%20" class="contact-email">
+                        <span class="contact-email-label">Or email me directly</span>
+                        <span class="contact-email-address"><%= content.email %></span>
+                    </a>
                     <div class="icon-dock contact-links" role="navigation" aria-label="Contact links">
                         <a href="<%= content.linkedinUrl %>" target="_blank" class="dock-icon" data-label="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                         <a href="<%= content.githubUrl %>" target="_blank" class="dock-icon" data-label="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -391,6 +488,11 @@
                 </div>
             </div>
         </div>
+        <footer class="footer contact-footer">
+            <div class="container">
+                <p>&copy; <span class="footer-year">2025</span> Mohamed Aiman | <a href="/privacy" class="footer-link">privacy?</a></p>
+            </div>
+        </footer>
     </section>
     </main>
 
@@ -401,13 +503,6 @@
             <span class="toast-message">Resume opened in a new tab</span>
         </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; <span class="footer-year">2025</span> Mohamed Aiman | <a href="/privacy" class="footer-link">privacy?</a></p>
-        </div>
-    </footer>
 
     <script src="/js/app.min.js?v=<%= assetVersion %>"></script>
     <%~ include('partials/dark-ai-chat') %>

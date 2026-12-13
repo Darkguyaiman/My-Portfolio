@@ -7,6 +7,9 @@ const migrations = [
   '0002_add_certifications_and_projects.sql',
   '0003_rank_projects_and_add_screenshots.sql',
   '0004_whatsappsharp_launch_gallery.sql',
+  '0005_add_wedding_invitations.sql',
+  '0006_client_focused_copy.sql',
+  '0007_client_focused_project_descriptions.sql',
 ];
 const db = await mysql.createConnection({
   host: process.env.DB_HOST || 'localhost',

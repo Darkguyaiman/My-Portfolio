@@ -650,7 +650,7 @@ app.get('/', async (req: Request, res: Response) => {
     },
   });
 
-  res.render('public/index', { ...data, projects: data.projects.slice(0, 3), seo });
+  res.render('public/index', { ...data, projects: data.projects.slice(0, 3), allProjects: data.projects, seo });
 });
 
 app.get('/projects', async (req: Request, res: Response) => {

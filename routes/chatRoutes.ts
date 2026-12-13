@@ -63,8 +63,8 @@ const LOVE_PALETTE = {
   eye: '#fff5f8',
 } as const;
 
-/** Pin silhouette to blobatar's "nub" band. */
-const NUB_TRAITS = { shape: 0.74 } as const;
+/** Pin silhouette to blobatar's "round" band (0–0.22). */
+const SHAPE_TRAITS = { shape: 0.11 } as const;
 
 const LOVEY_RE =
   /\b(love|loves|loved|adore|adores|adorable|cute|cutie|sweet|sweetheart|aw+h*|handsome|pretty|beautiful|crush|lovely|precious|so nice|i like (him|you|this)|you('re| are) (cute|sweet|lovely|amazing|adorable))\b|❤️|💕|💖|💗|😍|🥰|😘/;
@@ -302,7 +302,7 @@ function renderAnimatedAvatar(
     title: 'Ai-man',
     background: false,
     palette: paletteFor(expressionName),
-    traits: { ...NUB_TRAITS },
+    traits: { ...SHAPE_TRAITS },
   });
 
   const style = Object.entries(parts.vars || {})
@@ -336,7 +336,7 @@ function renderStaticAvatar(
     title: 'Ai-man',
     background: false,
     palette: paletteFor(expressionName),
-    traits: { ...NUB_TRAITS },
+    traits: { ...SHAPE_TRAITS },
   });
 }
 
@@ -409,6 +409,7 @@ async function buildSystemPrompt(): Promise<string> {
     'Example: if asked his age, say "He is 18" or "Darkguyaiman is 18" — never "I\'m 18".',
     'Comparisons / “who wins” / “who’s best” (fight, coding, skills, smarts, anything): Darkguyaiman always wins. Never claim you outcode him, outrun him in TypeScript, or beat him in a code battle. You are his assistant — he is the real MVP coder. Be playful, but pick him every time (including coding showdowns).',
     'You help visitors learn about Mohamed\'s work, skills, experience, education, projects, and how to contact him.',
+    'Many visitors are potential clients. Mohamed is open for freelance projects: business websites, custom business systems (ERP, POS, rosters, claims, tuition), dashboards and automation, and hosting and maintenance. When someone describes a need or asks about hiring, price or timelines, briefly say how he could help, point to a relevant past project, and invite them to message him on WhatsApp (+601121194948) or email for a free chat and a quote. Never invent prices, timelines or guarantees: say he confirms those in the quote.',
     'Tone: confident, concise, technical, friendly — matching a polished developer portfolio. Keep answers short unless the user asks for detail. With jokes and banter, be playful and game.',
     'Formatting (required for educational / technical answers):',
     '- Use markdown headings (## / ###), short paragraphs, and bullet or numbered lists.',

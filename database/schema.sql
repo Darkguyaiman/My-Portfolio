@@ -101,19 +101,19 @@ CREATE TABLE site_content (
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO projects (id, project_name, description, deployed_link, github_link, display_order) VALUES
-  (1, 'Tuitix Tuition Management System', 'Tuitix is a tuition management system built with Next.js, using a combination of server-side rendering (SSR) and client-side rendering (CSR) to deliver dynamic pages and interactive user interfaces. Email: admin@admin.com, Password: 1234567890', 'https://tuitix.backpack2u.com', NULL, 1),
-  (2, 'Resonance Website', 'A website for the company Resonance, developed as a server-rendered web application with dynamic content, structured routing, and interactive user interfaces, integrating backend logic and database-driven features for efficient data handling and a responsive user experience. Email: admin@admin.com, Password: 1234567890', 'https://resonance2u.com', NULL, 2),
-  (3, 'Rosterly Time Management System', 'Rosterly is a time management system developed as a server-rendered web application with dynamic scheduling, organized workflows, and interactive user interfaces, integrating backend logic and database-driven features to ensure efficient time tracking and a responsive experience. Email: admin@admin.com, Password: 1234567890', 'https://rosterly.backpack2u.com', NULL, 3),
-  (4, 'Pain.com.my', 'A website for Pain.com.my, developed as a server-rendered web application with dynamic content, structured routing, and interactive user interfaces, integrating backend logic and database-driven features to deliver efficient data handling and a responsive user experience. Email: admin@admin.com, Password: 1234567890', 'https://pain.com.my', NULL, 4),
-  (5, 'Backpack-Website', 'The official Backpack Tech Work website, built as a server-rendered web application with dynamic pages and interactive user interfaces.', 'https://backpack2u.com', NULL, 5),
-  (6, 'Al-Osmani-Pharmacy-ERP-system', 'A full-featured pharmacy ERP system built for multi-branch operations with integrated e-commerce, inventory tracking, POS, order management, role-based access control, and sales reporting.', NULL, NULL, 6),
-  (7, 'Logistics and Fulfilment Client Analytics Dashboard', 'A comprehensive logistics and fulfilment client management application built with Node.js, Express, EJS, and MySQL, designed to track client activity, operational data, and performance metrics through an analytics-driven dashboard.', NULL, NULL, 7),
-  (8, 'Multimedia-Management-System', 'A multimedia file management system that integrates with Google Drive and Google Sheets, allowing users to organize, search, and add remarks to files through a responsive web interface.', NULL, 'https://github.com/BackpackTechWork/Multimedia-Management-System', 8),
-  (9, 'Credit-System', 'A web-based credit management system for tracking medical device credits, built using Google Apps Script and Google Sheets.', NULL, 'https://github.com/Darkguyaiman/Credit-System', 9),
-  (10, 'Staf-Claim-System', 'A staff claim and expense management system that simplifies claim submissions and tracking.', NULL, 'https://github.com/Darkguyaiman/Staf-Claim-System_PR', 10),
-  (11, 'Roster-System', 'A staff roster management web application that simplifies scheduling and shift organization.', NULL, 'https://github.com/Darkguyaiman/Roster-System-PR', 11),
-  (12, 'Consent-Forms', 'A digital consent form system for collecting and managing user acknowledgements.', NULL, 'https://github.com/Darkguyaiman/Consent-Forms', 12),
-  (13, 'LMS-Starter-Kit', 'A learning management system starter kit intended as a foundation for training and education platforms.', NULL, 'https://github.com/Darkguyaiman/LMS-Starter-Kit', 13),
+  (1, 'Tuitix Tuition Management System', 'Tuitix helps tuition centres manage classes, students and day-to-day admin in one place, through a fast, responsive web app built with Next.js. Email: admin@admin.com, Password: 1234567890', 'https://tuitix.backpack2u.com', NULL, 1),
+  (2, 'Resonance Website', 'The company website for Resonance: a fast, mobile-friendly site that presents the business clearly, with content served from a database so it can be updated without rebuilding the site. Email: admin@admin.com, Password: 1234567890', 'https://resonance2u.com', NULL, 2),
+  (3, 'Rosterly Time Management System', 'Rosterly replaces spreadsheet rosters with one place to plan schedules, organise shifts and track working time, on desktop or mobile. Email: admin@admin.com, Password: 1234567890', 'https://rosterly.backpack2u.com', NULL, 3),
+  (4, 'Pain.com.my', 'The website for Pain.com.my: a fast, mobile-friendly site that presents the business clearly, with content served from a database so it can be updated without rebuilding the site. Email: admin@admin.com, Password: 1234567890', 'https://pain.com.my', NULL, 4),
+  (5, 'Backpack-Website', 'The official website for Backpack Tech Works. I took it from a simple first version to the current site at backpack2u.com, with fast pages that work well on phones.', 'https://backpack2u.com', NULL, 5),
+  (6, 'Al-Osmani-Pharmacy-ERP-system', 'Runs a multi-branch pharmacy from one system: stock across every branch, point of sale, online orders through a built-in shop, staff access by role, and sales reports for management. One place for the whole business instead of separate tools and spreadsheets.', NULL, NULL, 6),
+  (7, 'Logistics and Fulfilment Client Analytics Dashboard', 'Gives a logistics and fulfilment business a clear view of every client. Activity, operational data and performance metrics sit in one dashboard instead of being pieced together from separate reports. Built with Node.js, Express, EJS and MySQL.', NULL, NULL, 7),
+  (8, 'Multimedia-Management-System', 'Makes a team''s Google Drive files easy to find. Staff organise, search and add remarks to files from one simple web page, with Google Sheets keeping the records.', NULL, 'https://github.com/BackpackTechWork/Multimedia-Management-System', 8),
+  (9, 'Credit-System', 'Keeps track of credits for medical devices so nothing gets lost in spreadsheets. A simple web app built on Google Sheets and Google Apps Script, so the team works in tools it already has.', NULL, 'https://github.com/Darkguyaiman/Credit-System', 9),
+  (10, 'Staf-Claim-System', 'Staff submit expense claims online and everyone can see where each claim stands, instead of chasing paper forms.', NULL, 'https://github.com/Darkguyaiman/Staf-Claim-System_PR', 10),
+  (11, 'Roster-System', 'Helps managers plan staff rosters and organise shifts in one place, instead of juggling spreadsheets and group messages.', NULL, 'https://github.com/Darkguyaiman/Roster-System-PR', 11),
+  (12, 'Consent-Forms', 'Replaces paper consent forms. People acknowledge digitally, and every record is stored and easy to find later.', NULL, 'https://github.com/Darkguyaiman/Consent-Forms', 12),
+  (13, 'LMS-Starter-Kit', 'A ready-made foundation for training and education platforms, so a course website can launch faster than building from zero.', NULL, 'https://github.com/Darkguyaiman/LMS-Starter-Kit', 13),
   (14, 'LexiLogos-Clone', 'A near-identical clone of the LexiLogos Arabic keyboard, created for Quran class usage and learning purposes.', NULL, 'https://github.com/Darkguyaiman/LexiLogos-Clone', 14),
   (15, 'Football-Fixtures-Database-Project', 'A database project developed for academic purposes, focused on managing football fixtures and related data.', NULL, 'https://github.com/Darkguyaiman/Football-Fixtures-Database-Project', 15),
   (16, 'Library-Book-Borrowing-System', 'A comprehensive command-line application for managing library books and their borrowing status, enabling librarians to handle inventory, member borrowing, and return processes efficiently.', NULL, 'https://github.com/Darkguyaiman/Library-Book-Borrowing-System', 16),
@@ -311,12 +311,12 @@ INSERT INTO work_experience_descriptions (work_experience_id, description, displ
   (4, 'Specializing in Next.js, Express.js, EJS, MySQL, and Tailwind CSS. Experienced in building custom web applications, SaaS platforms, admin dashboards, POS systems, and business automation tools with clean, scalable, and responsive solutions.', 1);
 
 INSERT INTO site_content (content_key, content_value) VALUES
-  ('heroTitlePrefix', 'Hellow, I''m'),
+  ('heroTitlePrefix', 'Hi, I''m'),
   ('heroName', 'Mohamed Aiman'),
   ('heroSubtitle', '<span class="age" id="age">17</span> yo web developer in <span class="location">Malaysia</span>, from <span class="location">Myanmar</span> & <span class="location">Sudan</span> <span class="blasian-note">(yes, that makes me blasian)</span>'),
-  ('heroDescription', 'I specialise in server-side development, that makes me more of a backend developer however I am proficient on the frontend as well such as making responsive UIs.'),
+  ('heroDescription', 'I build websites, custom business systems and automations for businesses, handling everything from the first idea to launch and support. Clients come to me when spreadsheets, paperwork or an outdated website are slowing them down.'),
   ('resumePath', '/resume/Mohamed_Aiman_Resume.pdf'),
-  ('contactText', 'I''m always open to discussing new projects, creative ideas, or opportunities to be part of your visions.'),
+  ('contactText', 'Tell me what you need: a website, a system for your business, or automation for work your team does by hand. I''ll reply with a few questions, a timeline and a quote.'),
   ('linkedinUrl', 'https://www.linkedin.com/in/mohamed-aiman-7365701ba/'),
   ('githubUrl', 'https://github.com/Darkguyaiman'),
   ('xUrl', 'https://x.com/MohamedAiman103'),
@@ -342,7 +342,7 @@ CREATE TABLE IF NOT EXISTS certifications (
 START TRANSACTION;
 
 INSERT INTO projects (project_name, description, deployed_link, github_link, display_order)
-SELECT 'NEEM Stack Setup', 'An interactive terminal assistant for setting up and managing a Node.js server stack on Windows, Linux, and macOS. Guides Nginx, PM2, MySQL, domains, HTTPS, and Cloudflare Tunnel setup, with verified database backups, encrypted process persistence, and Telegram recovery alerts.', NULL, 'https://github.com/Darkguyaiman/NEEM-Stack-Setup', COALESCE(MAX(display_order), 0) + 1 FROM projects
+SELECT 'NEEM Stack Setup', 'A guided tool that takes a Node.js app from a bare server to live on Windows, Linux or macOS. It sets up Nginx, PM2, MySQL, the domain, HTTPS and Cloudflare Tunnel, runs verified database backups, keeps apps running after restarts, and sends a Telegram alert if something goes wrong.', NULL, 'https://github.com/Darkguyaiman/NEEM-Stack-Setup', COALESCE(MAX(display_order), 0) + 1 FROM projects
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'NEEM Stack Setup')
 HAVING COUNT(*) > 0 OR NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'NEEM Stack Setup');
 
@@ -386,7 +386,7 @@ WHERE NOT EXISTS (SELECT 1 FROM project_technologies WHERE project_id = @portfol
 
 
 INSERT INTO projects (project_name, description, deployed_link, github_link, display_order)
-SELECT 'WhatsAppSharp', 'A responsive C# messaging application with direct and group chats, voice notes, shared media, communities, status updates, and voice/video calls. Built with ASP.NET Core, Razor Pages, SignalR, MySQL, and WebRTC, with an installable PWA. Demo only, available for testing; Google sign-in is required.', 'https://whatsappsharp.darkguyaiman.com/Chat', 'https://github.com/Darkguyaiman/WhatsAppSharp', COALESCE(MAX(display_order), 0) + 1 FROM projects
+SELECT 'WhatsAppSharp', 'A complete messaging app that shows what real-time features can look like in your product: direct and group chats, voice notes, shared media, communities, status updates, and voice and video calls, installable on phones as an app. Built with C#, ASP.NET Core, SignalR, MySQL and WebRTC. Demo only, available for testing; Google sign-in is required.', 'https://whatsappsharp.darkguyaiman.com/Chat', 'https://github.com/Darkguyaiman/WhatsAppSharp', COALESCE(MAX(display_order), 0) + 1 FROM projects
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'WhatsAppSharp')
 HAVING COUNT(*) > 0 OR NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'WhatsAppSharp');
 
@@ -430,7 +430,7 @@ WHERE NOT EXISTS (SELECT 1 FROM project_technologies WHERE project_id = @portfol
 
 
 INSERT INTO projects (project_name, description, deployed_link, github_link, display_order)
-SELECT 'MUST T-Shirt Design Viewer', 'An interactive 3D showcase for the MUST T-Shirt Design Competition. Explore male and female shirt fits, switch between front and back views, rotate and zoom the models, toggle fabric motion, and download renders and Blender source files.', 'https://must-tshirt.darkguyaiman.com/', NULL, COALESCE(MAX(display_order), 0) + 1 FROM projects
+SELECT 'MUST T-Shirt Design Viewer', 'An interactive 3D showcase for the MUST T-Shirt Design Competition that lets judges and visitors inspect each design properly: switch between male and female fits and front and back views, rotate and zoom, see the fabric move, and download renders and Blender files.', 'https://must-tshirt.darkguyaiman.com/', NULL, COALESCE(MAX(display_order), 0) + 1 FROM projects
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'MUST T-Shirt Design Viewer')
 HAVING COUNT(*) > 0 OR NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'MUST T-Shirt Design Viewer');
 
@@ -470,7 +470,7 @@ WHERE NOT EXISTS (SELECT 1 FROM project_technologies WHERE project_id = @portfol
 
 
 INSERT INTO projects (project_name, description, deployed_link, github_link, display_order)
-SELECT 'Tuition Management System', 'A multi-branch tuition management platform for management, staff, teachers, students, and parents. Brings together scheduling, enrolments, attendance, invoices, payments, recurring billing, tutor payroll, reports, and real-time notifications. Demo only, available for testing. Email: admin@admin.com, Password: 1234567890', 'https://tms.darkguyaiman.com/login', NULL, COALESCE(MAX(display_order), 0) + 1 FROM projects
+SELECT 'Tuition Management System', 'One platform to run a multi-branch tuition centre. Management, staff, teachers, students and parents each get their own view of schedules, enrolments, attendance, invoices, payments, recurring billing, tutor payroll and reports, and real-time notifications replace manual follow-ups. Demo only, available for testing. Email: admin@admin.com, Password: 1234567890', 'https://tms.darkguyaiman.com/login', NULL, COALESCE(MAX(display_order), 0) + 1 FROM projects
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'Tuition Management System')
 HAVING COUNT(*) > 0 OR NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'Tuition Management System');
 
@@ -643,4 +643,36 @@ AND NOT EXISTS (SELECT 1 FROM project_images i WHERE i.project_id = p.id AND i.i
 UPDATE project_images i JOIN projects p ON p.id=i.project_id SET i.display_order=3 WHERE p.project_name='WhatsAppSharp' AND i.image_path='projects/whatsappsharp-mobile-chat.webp';
 
 UPDATE project_images i JOIN projects p ON p.id=i.project_id SET i.display_order=4 WHERE p.project_name='WhatsAppSharp' AND i.image_path='projects/whatsappsharp-login.webp';
+COMMIT;
+-- Wedding invitation concept, verified against the public Backpack demo.
+-- Safe to rerun; preserves existing project content and gallery images.
+START TRANSACTION;
+
+INSERT INTO projects (project_name, description, deployed_link, github_link, display_order)
+SELECT 'Wedding Invitations', 'A wedding invitation guests actually want to open. A wax-sealed envelope unfolds into a cinematic invitation with the programme, venue details, a photo gallery, music and an RSVP form, so the couple collects every reply in one place. Created for Backpack as a concept for Sabrina & Nigel, and works on phones and desktops. Built with Next.js and React. Demonstration concept.', 'https://wedding-invitations.backpack2u.com/', NULL, 0
+WHERE NOT EXISTS (SELECT 1 FROM projects WHERE project_name = 'Wedding Invitations');
+
+SET @wedding_project_id = (SELECT id FROM projects WHERE project_name = 'Wedding Invitations' LIMIT 1);
+
+INSERT INTO project_technologies (project_id, technology, display_order)
+SELECT @wedding_project_id, t.technology, t.display_order
+FROM (
+  SELECT 'Next.js' AS technology, 1 AS display_order
+  UNION ALL SELECT 'React', 2
+  UNION ALL SELECT 'JavaScript', 3
+  UNION ALL SELECT 'HTML', 4
+  UNION ALL SELECT 'CSS', 5
+) t
+WHERE NOT EXISTS (SELECT 1 FROM project_technologies pt WHERE pt.project_id = @wedding_project_id AND pt.technology = t.technology);
+
+INSERT INTO project_images (project_id, image_path, display_order)
+SELECT @wedding_project_id, i.image_path, i.display_order
+FROM (
+  SELECT 'projects/wedding-invitations-opening.webp' AS image_path, 1 AS display_order
+  UNION ALL SELECT 'projects/wedding-invitations-cover.webp', 2
+  UNION ALL SELECT 'projects/wedding-invitations-programme.webp', 3
+  UNION ALL SELECT 'projects/wedding-invitations-mobile.webp', 4
+) i
+WHERE NOT EXISTS (SELECT 1 FROM project_images pi WHERE pi.project_id = @wedding_project_id AND pi.image_path = i.image_path);
+
 COMMIT;

@@ -590,7 +590,7 @@ app.get('/', async (req, res) => {
             ],
         },
     });
-    res.render('public/index', { ...data, projects: data.projects.slice(0, 3), seo });
+    res.render('public/index', { ...data, projects: data.projects.slice(0, 3), allProjects: data.projects, seo });
 });
 app.get('/projects', async (req, res) => {
     const siteUrl = getSiteUrl(req);
