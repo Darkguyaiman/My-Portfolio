@@ -648,10 +648,21 @@ function animateTextByCharacter(element) {
     });
 
     element.replaceChildren(fragment);
-    element.querySelectorAll('.text-char').forEach((char, index) => {
+    const chars = element.querySelectorAll('.text-char');
+    chars.forEach((char, index) => {
         char.style.setProperty('--char-index', String(index));
     });
     element.classList.add('text-animate');
+
+    // When the last letter lands, clear the finished animations so the
+    // letters stop holding compositor layers for the rest of the visit.
+    const lastChar = chars[chars.length - 1];
+    if (lastChar) {
+        const finish = () => element.classList.add('text-animate-done');
+        lastChar.addEventListener('animationend', finish, { once: true });
+        // Fallback in case animationend never fires (e.g. hidden tab).
+        setTimeout(finish, chars.length * 35 + 1000);
+    }
     return true;
 }
 
@@ -944,7 +955,6 @@ function initCursorTrail() {
             z-index: 9999;
             opacity: 0;
             transition: opacity 120ms ease;
-            will-change: transform;
             transform: translate(-50%, -50%) scale(0);
         `;
         document.body.appendChild(dot);
@@ -1005,6 +1015,8 @@ function initCursorTrail() {
             });
             lastFrameTime = 0;
             skillsGrid.classList.add('has-cursor-trail');
+            // Promote the dots to layers only while the trail is in use.
+            trail.forEach(dot => { dot.element.style.willChange = 'transform'; });
         }
         isInside = true;
         if (!frameId) frameId = requestAnimationFrame(updateTrail);
@@ -1019,6 +1031,7 @@ function initCursorTrail() {
         skillsGrid.classList.remove('has-cursor-trail');
         trail.forEach(dot => {
             dot.element.style.opacity = '0';
+            dot.element.style.willChange = 'auto';
         });
     }
 

@@ -562,7 +562,6 @@ section {
 .text-char {
     display: inline-block;
     white-space: pre;
-    will-change: transform, opacity;
 }
 
 /* Must beat page-level title rules (e.g. .project-detail-title { text-transform: capitalize }) */
@@ -579,6 +578,14 @@ section {
     transform: translateY(30px) rotate(45deg) scale(0.5);
     animation: text-char-in 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
     animation-delay: calc(var(--char-index, 0) * 0.035s);
+}
+
+/* Once the roll-in finishes, drop the finished animations so every letter
+   stops holding its own GPU layer (big RAM saver on long titles). */
+.text-animate.text-animate-done .text-char {
+    animation: none;
+    opacity: 1;
+    transform: none;
 }
 
 @keyframes text-char-in {
@@ -695,11 +702,12 @@ section {
     background: radial-gradient(circle, rgba(197, 29, 52, 0.2) 0%, transparent 70%);
     border-radius: 50%;
     opacity: 0;
-    animation: easter-egg-pulse-ring 2s ease-in-out infinite;
 }
 
+/* Only pulse while the easter egg is actually visible. */
 .easter-egg.show .easter-egg-image-container::before {
     opacity: 1;
+    animation: easter-egg-pulse-ring 2s ease-in-out infinite;
 }
 
 @keyframes easter-egg-pulse-ring {
@@ -924,6 +932,12 @@ section {
 
     .nav-controls {
         gap: 1rem;
+    }
+
+    /* The closed menu sits off-screen: don't keep its glow/rotate loops running. */
+    .nav-menu:not(.active) .nav-image-glow,
+    .nav-menu:not(.active) .nav-leaning-image {
+        animation-play-state: paused;
     }
 
     .nav-menu.active {

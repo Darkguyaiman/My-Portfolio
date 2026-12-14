@@ -240,9 +240,16 @@
 
       svgs.forEach((svg) => {
         const handle = createGaze(svg, { target: null });
+        // Pointer events can fire several times per frame (high-Hz mice);
+        // aim at most once per frame so we don't force layout repeatedly.
+        let aimFrame = 0;
+        const flushAim = () => {
+          aimFrame = 0;
+          aimGaze(handle, svg, lastPointer.x, lastPointer.y);
+        };
         const onMove = (event) => {
           lastPointer = { x: event.clientX, y: event.clientY };
-          aimGaze(handle, svg, event.clientX, event.clientY);
+          if (!aimFrame) aimFrame = requestAnimationFrame(flushAim);
         };
 
         window.addEventListener('pointermove', onMove, { passive: true });
@@ -251,6 +258,8 @@
         gazeHandles.push({
           stop() {
             window.removeEventListener('pointermove', onMove);
+            if (aimFrame) cancelAnimationFrame(aimFrame);
+            aimFrame = 0;
             handle.stop();
           },
         });

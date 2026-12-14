@@ -1035,3 +1035,11 @@ h4.dark-ai-h {
 .dark-ai-launcher.is-open {
   display: none;
 }
+
+/* Perf: blobatar runs its 112ms jitter loop forever, even while --mo-shake is 0
+   and the loop moves nothing. Stop it until an expression actually shakes. */
+@container style(--mo-shake: 0) {
+  .dark-ai .mo-root {
+    animation-name: none;
+  }
+}
