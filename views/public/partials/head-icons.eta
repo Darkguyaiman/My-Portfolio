@@ -6,3 +6,4 @@
     <link rel="manifest" href="/site.webmanifest?v=<%= assetVersion %>">
     <meta name="apple-mobile-web-app-title" content="<%= webAppTitle %>">
     <meta name="application-name" content="<%= webAppTitle %>">
+    <link rel="ard" type="application/json" href="/.well-known/ard.json">

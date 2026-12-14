@@ -238,7 +238,7 @@
                     <% if (displayImages.length) { %>
                     <div class="project-card-images">
                         <% displayImages.forEach(function(image) { %>
-                        <% const cardImage = projectImageSources(image); %><img src="/<%= projectThumbnail(image) %>"<% if (cardImage.srcset) { %> srcset="<%= cardImage.srcset %>" sizes="(max-width: 600px) calc(100vw - 64px), 820px"<% } %> alt="Screenshot of <%= project.projectName %>" class="project-card-image" loading="lazy" decoding="async">
+                        <% const cardImage = projectCardImage(image, displayImages.length); %><img src="/<%= projectThumbnail(image) %>"<% if (cardImage.srcset) { %> srcset="<%= cardImage.srcset %>" sizes="<%= cardImage.sizes %>"<% } %> alt="Screenshot of <%= project.projectName %>" class="project-card-image" loading="lazy" decoding="async">
                         <% }) %>
                         <% if ((project.images || []).length > displayImages.length) { %>
                         <div class="project-card-image-more" role="img" aria-label="<%= project.images.length - displayImages.length %> more screenshots">+<%= project.images.length - displayImages.length %></div>
